@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examen blanc : Le passé simple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9ff;--ink:#1f2350;--card:#fff;--line:#d3def5;--mut:#5b6190;--acc:#4b3fd6;--onacc:#fff;--ok:#1a8a5a;--ko:#c93a4f;--wn:#d9822b;--mg:#e8708a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--ink:#e6e9ff;--card:#1b1e3d;--line:#2b3060;--mut:#9aa1d6;--acc:#9d93ff;--onacc:#14163a;--ok:#4cd493;--ko:#ff7d90;--wn:#f0a458;--mg:#b4506a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142b;--ink:#e6e9ff;--card:#1b1e3d;--line:#2b3060;--mut:#9aa1d6;--acc:#9d93ff;--onacc:#14163a;--ok:#4cd493;--ko:#ff7d90;--wn:#f0a458;--mg:#b4506a;color-scheme:dark}
+html{scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",Nunito,sans-serif;margin:0;line-height:1.15}
+main{max-width:740px;margin:0 auto;padding:20px 18px 80px 34px;border-left:2px solid var(--mg);min-height:100vh}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:11px 20px;background:var(--acc);color:var(--onacc);cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button.k{padding:4px 11px;font-size:18px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--wn);outline-offset:2px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+#clk{font:800 28px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+#clk.w{color:var(--ko)}
+.sm{color:var(--mut);font-size:14px}
+.pt{background:var(--acc);color:var(--onacc);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.q .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:800}
+.q.good{border-left:6px solid var(--ok)}.q.mid{border-left:6px solid var(--wn)}.q.bad{border-left:6px solid var(--ko)}
+.opt{display:block;padding:9px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt input{margin-right:8px;accent-color:var(--acc)}
+select,input[type=text]{font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+input[type=text]{width:170px}
+.it{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.it>span{min-width:190px;font-weight:600}
+.ex{color:var(--mut);font-size:15px;margin-top:6px}
+.big{font:800 64px "Bricolage Grotesque",sans-serif;color:var(--acc);line-height:1}
+.bar2{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 2px}
+.bar2 b{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.am{color:var(--wn)}
+#msg{color:var(--wn);font-weight:800;margin:10px 0}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const dec=v=>String(v).replace(".",",");
+const esc=s=>String(s).replace(/[&<>]/g,"");
+const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const nm=s=>String(s).trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g," ").replace(/^(je|tu|il|elle|on|nous|vous|ils|elles)\s+/,"").replace(/^j'/,"");
+const cr=(a,c)=>{const x=nm(a),y=nm(c);return x==y?1:(x&&nz(x)==nz(y)?0.5:0)};
+const THEMES=["Emplois du passé simple","Auxiliaires et 1er groupe","Modèles en [i], [u] et [in]","Particularités orthographiques","Transposition"];
+const TIPS=[
+"Le passé simple est le temps du récit écrit : il exprime les actions de premier plan, achevées et uniques, qui font avancer l’histoire. L’imparfait décrit le décor, les arrière-plans, les actions secondaires ou répétées.",
+"Être : fus, fus, fut, fûmes, fûtes, furent. Avoir : eus, eus, eut, eûmes, eûtes, eurent. 1er groupe et aller : -ai, -as, -a, -âmes, -âtes, -èrent.",
+"Modèle [i] : 2e groupe, 3e groupe en -dre/-tre, dire, écrire, conduire, faire (-is, -is, -it, -îmes, -îtes, -irent). Modèle [u] : -oir, boire, croire, lire, courir, taire (-us, -us, -ut, -ûmes, -ûtes, -urent). Modèle [in] : venir, tenir et dérivés (-ins, -ins, -int, -înmes, -întes, -inrent).",
+"Accent circonflexe aux 1re et 2e personnes du pluriel (nous parlâmes, vous finîtes). Cédille devant a et u (forçai, aperçut). E intercalé devant a pour les verbes en -ger (mangeai, il rangea). Ne confonds pas « vous faites » (présent) et « vous fîtes » (passé simple).",
+"Pour transposer : repère le verbe et son groupe, choisis le bon modèle de terminaisons, puis vérifie l’orthographe (cédille, accent circonflexe, e intercalé)."];
+const PR=["je","tu","il","nous","vous","ils"];
+const pr=(p,inf)=>p==0&&/^[aeiouéèh]/.test(inf)?"j’":PR[p];
+const E1=["ai","as","a","âmes","âtes","èrent"],EI=["is","is","it","îmes","îtes","irent"],EU=["us","us","ut","ûmes","ûtes","urent"],EN=["ins","ins","int","înmes","întes","inrent"];
+const V1=[["arriver","arriv"],["parler","parl"],["chanter","chant"],["jouer","jou"],["aller","all"],["trouver","trouv"],["donner","donn"]];
+const V2=[["finir","fin"],["choisir","chois"],["nourrir","nourr"]];
+const V3=[["prendre","pr"],["mettre","m"],["dire","d"],["écrire","écriv"],["conduire","conduis"],["faire","f"]];
+const VU=[["vouloir","voul"],["croire","cr"],["boire","b"],["lire","l"],["courir","cour"],["pouvoir","p"],["devoir","d"],["savoir","s"],["taire","t"]];
+const VN=[["venir","v"],["tenir","t"],["devenir","dev"],["obtenir","obt"],["retenir","ret"]];
+const M={a:[V1,E1],i:[[...V2,...V3],EI],u:[VU,EU],n:[VN,EN],i2:[V2,EI],i3:[V3,EI]};
+const ML={a:"Modèle en [a]",i:"Modèle en [i]",u:"Modèle en [u]",n:"Modèle en [in]"};
+const mk=(m,p)=>{const v=R(M[m][0]);return{l:`${pr(p,v[0])} (${v[0]})`,c:v[1]+M[m][1][p]}};
+const C=(th,pts,html,ok,bad,expl)=>{const o=sh([ok,...bad]);return{th,pts,html,t:"c",opts:o,ans:o.indexOf(ok),show:ok,expl}};
+const S=(th,pts,html,items,opts,expl)=>({th,pts,html,t:"s",items,opts,expl});
+const T=(th,pts,html,items,expl)=>({th,pts,html,t:"t",items,expl});
+const PH=[["Le soleil <b>se couchait</b> doucement.","Imparfait"],["Le chevalier <b>quitta</b> le château.","Passé simple"],["Il <b>saisit</b> son épée.","Passé simple"],["Son pied <b>heurta</b> une branche.","Passé simple"],["La foule <b>se pressait</b>.","Imparfait"],["Un ermite <b>vint</b> à son secours.","Passé simple"],["Il <b>faisait</b> froid.","Imparfait"],["Soudain, une porte <b>claqua</b>.","Passé simple"],["Les oiseaux <b>chantaient</b> dans les arbres.","Imparfait"]];
+function gen(){
+ const q=[];
+ q.push(R([0,1])?C(0,1,"Dans un récit, à quoi sert surtout le passé simple ?","À exprimer les actions principales qui font avancer l’histoire",["À décrire le décor et les habitudes","À parler de ce qui se passe maintenant","À annoncer des événements à venir"],"Le passé simple exprime les actions de premier plan, achevées ou uniques. L’imparfait décrit le décor et les actions secondaires."):C(0,1,"Quand utilise-t-on plutôt l’imparfait que le passé simple dans un récit ?","Pour décrire le décor ou une action secondaire ou répétée",["Pour une action unique qui fait avancer l’intrigue","Pour une action brève et terminée","Pour les verbes du 3e groupe seulement"],"L’imparfait sert au décor, aux arrière-plans et aux actions répétées."));
+ const ps=sh(PH.filter(x=>x[1]=="Passé simple")).slice(0,2),im=sh(PH.filter(x=>x[1]=="Imparfait")).slice(0,2);
+ q.push(S(0,2,"Dans chaque phrase, le verbe en gras est-il au passé simple ou à l’imparfait ?",sh([...ps,...im]).map(x=>({l:x[0],c:x[1]})),["Passé simple","Imparfait"],"Passé simple : actions de premier plan (quitta, saisit, heurta, vint, claqua). Imparfait : décor et actions secondaires (se couchait, se pressait, faisait)."));
+ q.push(C(0,1,"Le passé simple s’emploie surtout :","dans les récits écrits (littérature, histoire)",["à l’oral, dans la conversation","pour parler du futur","dans les SMS"],"C’est un temps du récit écrit."));
+ const ET=["fus","fus","fut","fûmes","fûtes","furent"],AV=["eus","eus","eut","eûmes","eûtes","eurent"],pp=sh([0,1,2,3,4,5]);
+ q.push(T(1,2,"Conjugue l’auxiliaire au passé simple (écris seulement le verbe).",sh([...pp.slice(0,2).map(p=>({l:`${PR[p]} (être)`,c:ET[p]})),...pp.slice(2,4).map(p=>({l:`${p==0?"j’":PR[p]} (avoir)`,c:AV[p]}))]),"Être : fus, fus, fut, fûmes, fûtes, furent. Avoir : eus, eus, eut, eûmes, eûtes, eurent."));
+ q.push(T(1,2,"Conjugue ces verbes du 1er groupe (et aller) au passé simple.",sh([0,1,2,3,4,5]).slice(0,4).map(p=>mk("a",p)),"Terminaisons : -ai, -as, -a, -âmes, -âtes, -èrent. Accent circonflexe à nous et vous."));
+ const vm=m=>R(M[m][0]);
+ const lab=sh(["a","i","u","n"]).map(m=>({l:vm(m)[0],c:ML[m],m}));
+ q.push(S(2,2,"À quel modèle de terminaisons appartient chaque verbe au passé simple ?",lab,Object.values(ML),"[a] : 1er groupe et aller. [i] : 2e groupe, -dre/-tre, dire, écrire, conduire, faire. [u] : -oir, boire, croire, lire, courir, taire. [in] : venir, tenir et dérivés."));
+ const pq=sh([0,1,2,5]);
+ q.push(T(2,2,"Conjugue au passé simple (écris seulement le verbe).",sh([mk("i2",pq[0]),mk("i3",pq[1]),mk("u",pq[2]),mk("n",pq[3])]),"Modèle [i] : -is, -it, -irent… Modèle [u] : -us, -ut, -urent… Modèle [in] : -ins, -int, -inrent…"));
+ q.push(T(2,2,"Conjugue au passé simple aux personnes du pluriel (attention aux accents !).",sh([mk(R(["i","u","n"]),3),mk(R(["i","u","n"]),4)]),"Aux 1re et 2e personnes du pluriel, la voyelle de la terminaison prend un accent circonflexe (nous vînmes, vous prîtes)."));
+ const cd=[["je","forcer","forçai"],["il","apercevoir","aperçut"],["elle","déplacer","déplaça"],["il","lancer","lança"],["je","commencer","commençai"],["nous","avancer","avançâmes"]];
+ const ge=[["je","manger","mangeai"],["elle","ranger","rangea"],["nous","nager","nageâmes"],["il","changer","changea"],["je","plonger","plongeai"],["nous","partager","partageâmes"]];
+ const f=x=>({l:`${x[0]=="je"&&/^[aeiouéh]/.test(x[1])?"j’":x[0]} (${x[1]})`,c:x[2]});
+ q.push(T(3,1,"Conjugue au passé simple. Attention à la cédille !",sh(cd).slice(0,2).map(f),"Cédille devant a et u pour garder le son [s] : forçai, aperçut, déplaça."));
+ q.push(T(3,1,"Conjugue au passé simple. Attention au « e » après le g !",sh(ge).slice(0,2).map(f),"Verbes en -ger : on ajoute un e devant a et â pour garder le son [ʒ] : mangeai, rangea, nageâmes."));
+ q.push(R([0,1])?C(3,1,"Pourquoi la forme « nous parlames » est-elle incorrecte ?","Il manque l’accent circonflexe : nous parlâmes",["Il manque une cédille","Il faut un e après le l","Il manque un s à la fin"],"À la 1re personne du pluriel, on écrit toujours l’accent circonflexe : nous parlâmes."):C(3,1,"Quelle forme est correcte ?","vous chantâtes",["vous chantates","vous chantèrent","vous chantâtez"],"2e personne du pluriel, modèle [a] : vous chantâtes."));
+ const PV=[["vous faites","Présent"],["vous fîtes","Passé simple"],["vous agitez","Présent"],["vous agîtes","Passé simple"],["vous mimez","Présent"],["nous mîmes","Passé simple"]];
+ q.push(S(3,1,"Présent ou passé simple ?",sh(PV).slice(0,2).map(x=>({l:x[0],c:x[1]})),["Présent","Passé simple"],"« vous fîtes », « vous agîtes », « nous mîmes » portent l’accent circonflexe du passé simple ; « vous faites », « vous agitez », « vous mimez » sont au présent."));
+ const TR=[["Je force le passage.","forçai"],["Elle obtient satisfaction.","obtint"],["Nous courions vers la sortie.","courûmes"],["Il fait un geste.","fit"],["Ils viennent à son secours.","vinrent"],["Nous mangeons du pain.","mangeâmes"],["Victor Hugo (s’engager) en politique.","s’engagea"]];
+ q.push(T(4,2,"Transpose au passé simple : écris seulement le verbe, avec le même sujet.",sh(TR).slice(0,2).map(x=>({l:x[0]+" →",c:x[1]})),"Repère le groupe du verbe, choisis son modèle et soigne l’orthographe (cédille, accent circonflexe, e intercalé)."));
+ return q;
+}
+const sc=(q,a)=>q.t=="c"?(a===q.ans?q.pts:0):q.t=="s"?q.items.reduce((s,it,j)=>s+(a[j]===it.c?q.pts/q.items.length:0),0):q.items.reduce((s,it,j)=>s+q.pts/q.items.length*cr(a[j],it.c),0);
+const DUR=2100;let qs,ans,tid,t0,conf,last;
+const hist=()=>{try{return JSON.parse(localStorage.getItem("anfal_ps_h")||"[]")}catch(e){return[]}};
+const save=r=>{try{localStorage.setItem("anfal_ps_h",JSON.stringify([...hist(),r].slice(-10)))}catch(e){}};
+const MEN=s=>s>=16?"Très bien 🎉":s>=14?"Bien 👏":s>=12?"Assez bien 👍":s>=10?"Passable : tu y es presque":"À retravailler, mais tu vas progresser";
+function intro(){
+ const h=hist();clearInterval(tid);
+ $("#app").innerHTML=`<main><h1>Examen blanc<br>Le passé simple</h1><p class="sm">Pour Anfal · 5<sup>e</sup> · Conjugaison</p>
+ <div class="card"><h3>Comme en classe</h3><ul><li>Durée : <b>35 minutes</b>. Quand le temps est écoulé, la copie est rendue automatiquement.</li><li>15 questions sur <b>20 points</b> : emplois, auxiliaires et 1er groupe, modèles [i] [u] [in], orthographe, transposition.</li><li>Sans cours. Pour les conjugaisons, écris <b>seulement le verbe</b> (le sujet est donné).</li><li>Les <b>accents circonflexes et cédilles comptent</b> : un accent oublié ne rapporte que la moitié des points. Un clavier d’accents t’aide sur la page.</li><li>À la fin : ta note, ton score en % par thème, et la correction détaillée.</li><li>Les verbes et les personnes changent à chaque tentative.</li></ul></div>
+ ${h.length?`<div class="card"><h3>Tes tentatives</h3>${h.map((r,i)=>`<div class="row"><span>Tentative ${i+1} · ${r.d}</span><span>${dec(r.s)}/20</span></div>`).join("")}</div>`:""}
+ <button onclick="start()">Commencer l’examen</button></main>`;
+}
+function start(){qs=gen();ans=qs.map(q=>q.t=="c"?null:Array(q.items.length).fill(""));conf=false;last=null;
+ let html="",lt=-1;qs.forEach((q,i)=>{if(q.th!==lt){lt=q.th;const mx=qs.filter(x=>x.th==q.th).reduce((a,x)=>a+x.pts,0);html+=`<h2 style="margin-top:26px">Partie ${"ABCDE"[q.th]} : ${THEMES[q.th]} <span class="pt">${mx} pts</span></h2>`}
+  html+=`<div class="q"><div class="h"><span>Question ${i+1}</span><span class="pt">${q.pts} pt${q.pts>1?"s":""}</span></div><div>${q.html}</div>`+(q.t=="c"?q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" onchange="ans[${i}]=${j};prog()">${o}</label>`).join(""):q.t=="s"?q.items.map((it,j)=>`<div class="it"><span>${it.l}</span><select aria-label="Réponse ${j+1}" onchange="ans[${i}][${j}]=this.value;prog()"><option value="">— choisir —</option>${q.opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`).join(""):q.items.map((it,j)=>`<div class="it"><span>${it.l}</span><input type="text" aria-label="Réponse ${j+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" onfocus="last=this" oninput="ans[${i}][${j}]=this.value;prog()"></div>`).join(""))+`</div>`});
+ $("#app").innerHTML=`<header class="bar"><div><b>Examen blanc · Passé simple</b><div class="sm" id="pg"></div></div><div id="clk">35:00</div></header><main><div class="card"><span class="sm">Clavier d’accents (clique dans une case, puis sur la lettre) :</span><br>${["â","ê","î","ô","û","è","é","ç","’"].map(c=>`<button class="k" onpointerdown="event.preventDefault()" onclick="ins('${c}')">${c}</button>`).join("")}</div>${html}<div id="msg" role="status"></div><button onclick="sub()">Rendre ma copie</button></main>`;
+ prog();t0=Date.now();clearInterval(tid);tid=setInterval(tick,500);tick();window.scrollTo(0,0)}
+function ins(c){if(!last)return;last.setRangeText(c,last.selectionStart,last.selectionEnd,"end");last.dispatchEvent(new Event("input"));last.focus()}
+const miss=()=>qs.filter((q,i)=>q.t=="c"?ans[i]===null:ans[i].some(x=>String(x).trim()==="")).length;
+function prog(){conf=false;const e=$("#msg");if(e)e.textContent="";$("#pg").textContent=`${qs.length-miss()} / ${qs.length} questions complètes`}
+function tick(){const l=Math.max(0,DUR-Math.floor((Date.now()-t0)/1000)),c=$("#clk");if(!c)return;c.textContent=String(Math.floor(l/60)).padStart(2,"0")+":"+String(l%60).padStart(2,"0");c.className=l<=300?"w":"";if(l<=0)finish(true)}
+function sub(){const m=miss();if(m&&!conf){conf=true;$("#msg").textContent=`Il reste ${m} question(s) incomplète(s). Appuie encore sur « Rendre ma copie » pour confirmer.`;return}finish(false)}
+function finish(auto){clearInterval(tid);
+ const used=Math.min(DUR,Math.floor((Date.now()-t0)/1000)),ea=qs.map((q,i)=>sc(q,ans[i])),got=[0,0,0,0,0],mx=[0,0,0,0,0];
+ qs.forEach((q,i)=>{mx[q.th]+=q.pts;got[q.th]+=ea[i]});
+ const s=got.reduce((a,b)=>a+b,0),pc=got.map((g,i)=>Math.round(100*g/mx[i])),h=hist(),prev=h.length?h[h.length-1].s:null;
+ save({d:new Date().toLocaleDateString("fr-FR"),s,pc});
+ const col=p=>p>=80?"var(--ok)":p>=50?"var(--wn)":"var(--ko)",lab=p=>p>=80?"Solide":p>=50?"Presque, à consolider":"À revoir en priorité";
+ const weak=pc.map((p,i)=>i).filter(i=>pc[i]<80).sort((a,b)=>pc[a]-pc[b]);
+ $("#app").innerHTML=`<main><h1>Ta copie corrigée</h1>${auto?`<p style="color:var(--ko);font-weight:800">Temps écoulé : la copie a été rendue automatiquement.</p>`:""}
+ <div class="card"><div class="big">${dec(s)}<span style="font-size:32px">/20</span></div><h3 style="margin-top:6px">${MEN(s)}</h3><p class="sm">Temps utilisé : ${Math.floor(used/60)} min ${used%60} s${prev!==null?` · Tentative précédente : ${dec(prev)}/20 (${s-prev>=0?"+":""}${dec(Math.round((s-prev)*10)/10)})`:""}</p></div>
+ <h2>Ton score par thème</h2>${pc.map((p,i)=>`<div class="card" style="margin:10px 0"><div class="row"><span>${THEMES[i]}</span><span style="color:${col(p)}">${p} %</span></div><div class="bar2"><b style="width:${p}%;background:${col(p)}"></b></div><div class="sm">${dec(got[i])}/${dec(mx[i])} pts · ${lab(p)}</div></div>`).join("")}
+ <div class="card"><h3>Ce qu’il faut retravailler</h3>${weak.length?`<ul>${weak.map(i=>`<li><b>${THEMES[i]}</b> (${pc[i]} %) : ${TIPS[i]}</li>`).join("")}</ul>`:"<p>Tout est solide. Bravo !</p>"}</div>
+ <h2>Correction détaillée</h2>${qs.map((q,i)=>{const e=ea[i],a=ans[i],cl=e>=q.pts?"good":e>0?"mid":"bad";let b;
+  if(q.t=="c")b=`<div class="sm">Ta réponse : ${a===null?"(pas de réponse)":q.opts[a]}</div>${e?"":`<div>Bonne réponse : <b>${q.show}</b></div>`}`;
+  else if(q.t=="s")b=q.items.map((it,j)=>{const o=a[j]===it.c;return `<div>${o?"✓":"✗"} ${it.l} : ${a[j]||"(pas de réponse)"}${o?"":` → <b>${it.c}</b>`}</div>`}).join("");
+  else b=q.items.map((it,j)=>{const r=cr(a[j],it.c);return `<div>${r==1?"✓":r?`<span class="am">~</span>`:"✗"} ${it.l} : ${String(a[j]).trim()?esc(a[j]):"(pas de réponse)"}${r==1?"":` → <b>${it.c}</b>`}${r==0.5?` <span class="am">(accent ou cédille oublié : demi-point)</span>`:""}</div>`}).join("");
+  return `<div class="q ${cl}"><div class="h"><span>Question ${i+1}</span><span class="pt">${dec(Math.round(e*100)/100)}/${q.pts}</span></div><div>${q.html}</div>${b}<div class="ex">${q.expl}</div></div>`}).join("")}
+ <button onclick="start()">Refaire un examen (nouvelles questions)</button><button class="alt" onclick="intro()">Accueil</button></main>`;
+ window.scrollTo(0,0)}
+intro();
+</script>
+</body>
+</html>
